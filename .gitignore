@@ -10,5 +10,7 @@
 
 # Local files
 .env
+.env.*
+!.env.example
 *.local
 @grp9_main.lnk
