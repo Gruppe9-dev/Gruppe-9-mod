@@ -10,7 +10,9 @@ class CfgPatches {
             "grp9_mod_moduleStartTracking",
             "grp9_mod_moduleFinishTracking",
             "grp9_mod_moduleApiStatus",
-            "grp9_mod_moduleHeadlessStatus"
+            "grp9_mod_moduleHeadlessStatus",
+            "grp9_mod_moduleEnableVehicleShield",
+            "grp9_mod_moduleDisableVehicleShield"
         };
         weapons[] = {};
     };
@@ -57,6 +59,10 @@ class CfgFunctions {
             class moduleHeadlessStatus {};
             class serverHeadlessStatus {};
             class clientModuleFeedback {};
+            class moduleEnableVehicleShield {};
+            class moduleDisableVehicleShield {};
+            class enableVehicleShieldLocal {};
+            class disableVehicleShieldLocal {};
         };
     };
 };
@@ -327,6 +333,44 @@ class CfgVehicles {
 
         class ModuleDescription: ModuleDescription {
             description = "Shows the current server/headless-client AI group distribution to the Zeus who placed the module.";
+        };
+    };
+
+    class grp9_mod_moduleEnableVehicleShield: Module_F {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "Enable Vehicle Shield";
+        category = "grp9_modules";
+        function = "grp9_mod_fnc_moduleEnableVehicleShield";
+        functionPriority = 1;
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        curatorCanAttach = 1;
+        icon = "z\grp9_mod\addons\main\data\module_start_tracking_ca.paa";
+        portrait = "z\grp9_mod\addons\main\data\module_start_tracking_ca.paa";
+
+        class ModuleDescription: ModuleDescription {
+            description = "Attach to a vehicle to prevent destruction while still allowing component damage.";
+        };
+    };
+
+    class grp9_mod_moduleDisableVehicleShield: Module_F {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "Disable Vehicle Shield";
+        category = "grp9_modules";
+        function = "grp9_mod_fnc_moduleDisableVehicleShield";
+        functionPriority = 1;
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 1;
+        curatorCanAttach = 1;
+        icon = "z\grp9_mod\addons\main\data\module_finish_tracking_ca.paa";
+        portrait = "z\grp9_mod\addons\main\data\module_finish_tracking_ca.paa";
+
+        class ModuleDescription: ModuleDescription {
+            description = "Attach to a vehicle to remove the Gruppe 9 vehicle shield.";
         };
     };
 };
